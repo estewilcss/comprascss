@@ -139,7 +139,7 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            
+
         }
 
         .colorlib-table thead {
@@ -151,7 +151,7 @@
         .colorlib-table thead th {
             background-color: #28539C;
             padding: 12px;
-            font-size: 12px;
+            font-size: 15px;
             min-width: 200px;
             white-space: nowrap;
             z-index: 10;
@@ -173,7 +173,7 @@
         .colorlib-table td {
             padding: 12px;
             text-align: center;
-            font-size: 10px;
+            font-size: 15px;
             color: #333;
         }
 
@@ -231,6 +231,21 @@
                                <i class="bi bi-search"></i> Consulta de Requerimiento
                             </a>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                               <i class="bi bi-search"></i> Tabla de Requerimiento
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                               <i class="bi bi-search"></i> Requerimientos de Servicios
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="cservicios.jsp" 
+                               <i class="bi bi-search"></i> Consulta Requerimientos Servicios
+                            </a>
+                        </li>
 
                     </ul>
                 </li>
@@ -253,319 +268,413 @@
                 </li>
                 <% } else if (u != null && u.getROLcodigo() != null && "COMPRAS".equals(u.getROLcodigo().getNombre())) { %>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="compras.jsp">
-                        <i class="bi bi-clipboard-check"></i> Solicitudes de Compras
-                    </a>
+                    <a class="nav-link dropdown-toggle" href="compras.jsp"> 
+                        <i class="bi bi-clipboard-check"></i> Solicitudes de Compras</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="solicitud.jsp">
-                        <i class="bi bi-search"></i> Consulta De Compras
+                        <i class="bi bi-search"></i> Consulta de Compras
                     </a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-gear-fill"></i> Configuracion
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
-                        <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
-                        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
-                    </a>
 
-                </li>
-                <% } else { %>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="compras.jsp">
-                        <i class="bi bi-clipboard-check"></i> Solicitudes de Compras
+                    <a class="nav-link dropdown-toggle" href="requerimiento_compras.jsp">
+                        <i class="bi bi-clipboard-check"></i> Requerimiento a Compras
                     </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="Ccompras.jsp" 
+                       <i class="bi bi-search"></i> Consulta de Requerimiento
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                       <i class="bi bi-search"></i> Tabla de Requerimiento
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                       <i class="bi bi-search"></i> Requerimientos de Servicios
+                    </a>
+                </li>
 
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-gear-fill"></i> Configuracion
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
-                        <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
-                        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
-                    </a>
-
-                </li>
-                <% }%>   
             </ul>
-        </div>
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="compras.jsp"></a>
-                <img src="https://www.clinicasaludsocial.com/images/logo-full-color.jpg" alt="GIF sin fondo" width="150px" style="background-color: transparent;">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-            </div>
-        </nav>
-        <!-- Main Content -->
-        <div class="main-content py-5">
-            <div class="container py-5" style="border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); background-color:#e5e7eb;;">
-                <h2>
-                    <img src="asset/icons/verifica.gif" alt="GIF sin fondo" width="50px" style="background-color: transparent;">
-                    <strong>Listado De requerimiento de Compras</strong>
-                </h2>
+        </li>
 
-                <div class="form-container">
-                    <%
-                        RequerimientoJpaController solicitudController = new RequerimientoJpaController();
-                        List<Requerimiento> solicitudes = solicitudController.findRequerimientoEntities();
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-gear-fill"></i> Configuracion
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
+                <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
 
-                        // Orden descendente por ID
-                        solicitudes.sort(( o1,   o2) -> (o2.getId() != null && o1.getId() != null)
-                                ? o2.getId().compareTo(o1.getId())
-                                : 0);
+            </ul>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
+                <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </a>
 
-                        // Parámetros de filtros
-                        String fechaInicioParam = request.getParameter("fechaInicio");
-                        String fechaFinParam = request.getParameter("fechaFin");
-                        String searchParam = request.getParameter("searchInput");
-                        String estadoParam = request.getParameter("estado");
-                        String cantidadParam = request.getParameter("cantidad");
+        </li>
+        <% } else if (u != null && u.getROLcodigo() != null && "AUXILIAR".equals(u.getROLcodigo().getNombre())) { %>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="compras.jsp"> 
+                <i class="bi bi-clipboard-check"></i> Solicitudes de Compras</a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="solicitud.jsp">
+                <i class="bi bi-search"></i> Consulta de Compras
+            </a>
+        </li>
 
-                        int cantidad = (cantidadParam != null && !cantidadParam.isEmpty()) ? Integer.parseInt(cantidadParam) : 50;
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="requerimiento_compras.jsp">
+                <i class="bi bi-clipboard-check"></i> Requerimiento a Compras
+            </a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="Ccompras.jsp" 
+               <i class="bi bi-search"></i> Consulta de Requerimiento
+            </a>
+        </li>
+    </ul>
+</li>
 
-                        Date fechaInicio = null, fechaFin = null;
-                        if (fechaInicioParam != null && fechaFinParam != null) {
-                            try {
-                                SimpleDateFormat sdfFiltro = new SimpleDateFormat("yyyy-MM-dd");
-                                fechaInicio = sdfFiltro.parse(fechaInicioParam);
-                                fechaFin = sdfFiltro.parse(fechaFinParam);
-                            } catch (ParseException e) {
-                                e.printStackTrace();
-                            }
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
+       data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-gear-fill"></i> Configuracion
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
+        <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
+
+    </ul>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+    </a>
+
+</li>
+<% } else { %>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="requerimiento_compras.jsp">
+        <i class="bi bi-clipboard-check"></i> Requerimiento a Compras
+    </a>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="Ccompras.jsp" 
+       <i class="bi bi-search"></i> Consulta de Requerimiento
+    </a>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+    </a>
+
+</li>
+
+<% }%>   
+</ul>
+</div>
+<%
+    boolean esAdministrador = false;
+    boolean esCompras = false;
+
+    if (u != null) {
+        if (u.getROLcodigo() != null && u.getROLcodigo().getNombre().trim().equalsIgnoreCase("administrador")) {
+            esAdministrador = true;
+        }
+        if (u.getROLcodigo() != null && u.getROLcodigo().getNombre().trim().equalsIgnoreCase("Compras")) {
+            esCompras = true;
+        }
+
+    }
+%>
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="compras.jsp"></a>
+        <img src="https://www.clinicasaludsocial.com/images/logo-full-color.jpg" alt="GIF sin fondo" width="150px" style="background-color: transparent;">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+<!-- Main Content -->
+<div class="main-content py-5">
+    <div class="container py-5" style="border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); background-color:#e5e7eb;;">
+        <h2>
+            <img src="asset/icons/verifica.gif" alt="GIF sin fondo" width="50px" style="background-color: transparent;">
+            <strong>Listado De requerimiento de Compras</strong>
+        </h2>
+
+        <div class="form-container">
+            <%
+                RequerimientoJpaController solicitudController = new RequerimientoJpaController();
+                List<Requerimiento> solicitudes = solicitudController.findRequerimientoEntities();
+
+                // Orden descendente por ID
+                solicitudes.sort(( o1,     o2) -> (o2.getId() != null && o1.getId() != null)
+                        ? o2.getId().compareTo(o1.getId())
+                        : 0);
+
+                // Parámetros de filtros
+                String fechaInicioParam = request.getParameter("fechaInicio");
+                String fechaFinParam = request.getParameter("fechaFin");
+                String searchParam = request.getParameter("searchInput");
+                String estadoParam = request.getParameter("estado");
+                String cantidadParam = request.getParameter("cantidad");
+
+                int cantidad = (cantidadParam != null && !cantidadParam.isEmpty()) ? Integer.parseInt(cantidadParam) : 50;
+
+                Date fechaInicio = null, fechaFin = null;
+                if (fechaInicioParam != null && fechaFinParam != null) {
+                    try {
+                        SimpleDateFormat sdfFiltro = new SimpleDateFormat("yyyy-MM-dd");
+                        fechaInicio = sdfFiltro.parse(fechaInicioParam);
+                        fechaFin = sdfFiltro.parse(fechaFinParam);
+                    } catch (ParseException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                // Aplicar filtros en memoria
+                List<Requerimiento> solicitudesFiltradas = new ArrayList<>();
+                for (Requerimiento s : solicitudes) {
+
+                    boolean incluir = true;
+
+                    // Filtro por fecha
+                    if (fechaInicio != null && fechaFin != null && s.getFecha() != null) {
+                        if (s.getFecha().before(fechaInicio) || s.getFecha().after(fechaFin)) {
+                            incluir = false;
                         }
+                    }
 
-                        // Aplicar filtros en memoria
-                        List<Requerimiento> solicitudesFiltradas = new ArrayList<>();
-                        for (Requerimiento s : solicitudes) {
-                            boolean incluir = true;
-
-                            // Filtro por fecha
-                            if (fechaInicio != null && fechaFin != null && s.getFecha() != null) {
-                                if (s.getFecha().before(fechaInicio) || s.getFecha().after(fechaFin)) {
-                                    incluir = false;
-                                }
-                            }
-
-                            // Filtro por búsqueda
-                            if (searchParam != null && !searchParam.trim().isEmpty()) {
-                                if (s.getCodigo() == null || !s.getCodigo().toLowerCase().contains(searchParam.toLowerCase())) {
-                                    incluir = false;
-                                }
-                            }
-
-                            // Filtro por estado
-                            if (estadoParam != null && !estadoParam.equals("todos")) {
-                                if (s.getArticulo() == null || !s.getArticulo().equalsIgnoreCase(estadoParam)) {
-                                    incluir = false;
-                                }
-                            }
-
-                            if (incluir) {
-                                solicitudesFiltradas.add(s);
-                            }
+                    // Filtro por búsqueda
+                    if (searchParam != null && !searchParam.trim().isEmpty()) {
+                        if (s.getCodigo() == null || !s.getCodigo().toLowerCase().contains(searchParam.toLowerCase())) {
+                            incluir = false;
                         }
+                    }
 
-                        // Limitar resultados
-                        if (solicitudesFiltradas.size() > cantidad) {
-                            solicitudesFiltradas = solicitudesFiltradas.subList(0, cantidad);
+                    // Filtro por estado
+                    if (estadoParam != null && !estadoParam.equals("todos")) {
+                        if (s.getArticulo() == null || !s.getArticulo().equalsIgnoreCase(estadoParam)) {
+                            incluir = false;
                         }
+                    }
 
-                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-                    %>
+                    if (incluir) {
+                        solicitudesFiltradas.add(s);
+                    }
+                }
 
-                    <div class="container mt-4">
-                        <!-- Formulario de filtros -->
-                        <form method="get" class="row g-3 mb-4 p-3 bg-light rounded shadow-sm">
-                            <div class="col-md-3">
-                                <input type="text" name="searchInput" value="<%= searchParam != null ? searchParam : ""%>" 
-                                       placeholder="Buscar por código" class="form-control">
-                            </div>
-                            <div class="col-md-2">
-                                <input type="number" name="cantidad" value="<%= cantidad%>" min="1" class="form-control" placeholder="Cantidad">
-                            </div>
-                            <div class="col-md-2">
-                                <input type="date" name="fechaInicio" value="<%= fechaInicioParam != null ? fechaInicioParam : ""%>" class="form-control">
-                            </div>
-                            <div class="col-md-2">
-                                <input type="date" name="fechaFin" value="<%= fechaFinParam != null ? fechaFinParam : ""%>" class="form-control">
-                            </div>
-                            <div class="col-md-2 ">
-                                <select name="estado" class="form-select me-2">
-                                    <option value="todos" <%= (estadoParam == null || estadoParam.equals("todos")) ? "selected" : ""%>>Todos</option>
-                                    <option value="pendiente" <%= "pendiente".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Pendientes</option>
-                                    <option value="entregado" <%= "entregado".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Entregados</option>
-                                    <option value="rechazado" <%= "rechazado".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Rechazados</option>
-                                    <option value="entrego-parcialmente" <%= "entrego-parcialmente".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Entregado - Parcialmente</option>
-                                </select>
-                                
-                            </div>
-                                <div class="col-md-1 ">
-                                    <button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> </button>
-                                </div>
-                        </form>
+                // Limitar resultados
+                if (solicitudesFiltradas.size() > cantidad) {
+                    solicitudesFiltradas = solicitudesFiltradas.subList(0, cantidad);
+                }
 
-                        <!-- Tabla de resultados -->
-                        <div style=" max-width: 2500px;" class="colorlib-table-container colorlib-table-container-fixed">
-                            <table class="colorlib-table ce" id="solicitudesTable">
-                                <thead class="colorlib-table" style="position: sticky; top: 0; z-index: 2;">
-                                    <tr style="font-size: 13px;">
-                                        <th class="text-center" style="min-width:30px;">Código</th>
-                                        <th class="text-center" style="min-width:50px;">Fecha</th>
-                                        <th class="text-center">Centro de Costo</th>
-                                        <th class="text-center" style="min-width:500px;">Descripción</th>
-                                        <th class="text-center">Usuario</th>
-                                        <th class="text-center" style="min-width:60px;">Estado</th>
-                                        <th class="text-center" style="min-width:500px;">Observación</th>
-                                        <th class="text-center">Acción</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <%
-                                        for (Requerimiento solicitud : solicitudesFiltradas) {
-                                        if ("ocultar".equalsIgnoreCase(solicitud.getCantidad())){
-                                        continue;
-                                        }
-                                    %>
-                                    <tr style="font-size: 12px;">
-                                        <td class="text-center"><%= solicitud.getCodigo()%></td>
-                                        <td class="text-center"><%= (solicitud.getFecha() != null) ? sdf.format(solicitud.getFecha()) : ""%></td>
-                                        <td class="text-center"><%= solicitud.getCentrocosto()%></td>
-                                        <td>
-                                            <ol>
-                                                <%
-                                                    if (solicitud.getDescripcion() != null) {
-                                                        String[] items = solicitud.getDescripcion().split("\\d+\\. ");
-                                                        for (String item : items) {
-                                                            if (!item.trim().isEmpty()) {
-                                                %>
-                                                <li><%= item.trim()%></li>
-                                                    <%
-                                                                }
-                                                            }
-                                                        }
-                                                    %>
-                                            </ol>
-                                        </td>
-                                        <td class="text-center"><%= solicitud.getUsuario()%></td>
-                                        <td class="text-center">
-                                            <span class="badge
-                                                  <%= "pendiente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-warning text-dark"
-                                    : "entregado".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-success"
-                                    : "entrego-parcialmente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-info"
-                                    : "bg-danger"%>">
-                                                <%= solicitud.getArticulo()%>
-                                            </span>
-                                        </td>
-                                        <td class="text-center"><%= solicitud.getObservacion()%></td>
-                                        <td class="text-center">
-                                            <button onclick="abrirEstado(<%= solicitud.getId()%>)" 
-                                                    class="btn btn-sm btn-outline-primary">
-                                                <i class="fa fa-edit"></i> Editar
-                                            </button>
-                                            <button onclick="Ocultar(<%= solicitud.getId()%>)" 
-                                                    class="btn btn-sm btn-outline-primary">
-                                                <i class="fa fa-edit"></i> Editar
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <% }%>
-                                </tbody>
-                            </table>
-                        </div>
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+            %>
+
+            <div class="container mt-4">
+                <!-- Formulario de filtros -->
+                <form method="get" class="row g-3 mb-4 p-3 bg-light rounded shadow-sm">
+                    <div class="col-md-3">
+                        <input type="text" name="searchInput" value="<%= searchParam != null ? searchParam : ""%>" 
+                               placeholder="Buscar por código" class="form-control">
                     </div>
+                    <div class="col-md-2">
+                        <input type="number" name="cantidad" value="<%= cantidad%>" min="1" class="form-control" placeholder="Cantidad">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" name="fechaInicio" value="<%= fechaInicioParam != null ? fechaInicioParam : ""%>" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" name="fechaFin" value="<%= fechaFinParam != null ? fechaFinParam : ""%>" class="form-control">
+                    </div>
+                    <div class="col-md-2 ">
+                        <select name="estado" class="form-select me-2">
+                            <option value="todos" <%= (estadoParam == null || estadoParam.equals("todos")) ? "selected" : ""%>>Todos</option>
+                            <option value="pendiente" <%= "pendiente".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Pendientes</option>
+                            <option value="entregado" <%= "entregado".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Entregados</option>
+                            <option value="rechazado" <%= "rechazado".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Rechazados</option>
+                            <option value="entrego-parcialmente" <%= "entrego-parcialmente".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Entregado - Parcialmente</option>
+                        </select>
+
+                    </div>
+                    <div class="col-md-1 ">
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> </button>
+                    </div>
+                </form>
+
+                <!-- Tabla de resultados -->
+                <div style=" max-width: 2500px;" class="colorlib-table-container colorlib-table-container-fixed">
+                    <table class="colorlib-table ce" id="solicitudesTable">
+                        <thead class="colorlib-table" style="position: sticky; top: 0; z-index: 2;">
+                            <tr style="font-size: 15px;">
+                                <th class="text-center" style="min-width:30px;">Código</th>
+                                <th class="text-center" style="min-width:50px;">Fecha</th>
+                                <th class="text-center">Centro de Costo</th>
+                                <th class="text-center" style="min-width:500px;">Descripción</th>
+                                <th class="text-center">Usuario</th>
+                                <th class="text-center" style="min-width:60px;">Estado</th>
+                                <th class="text-center" style="min-width:500px;">Observación</th>
+                                    <% if (esAdministrador || esCompras) { %>
+                                <th class="text-center">Acción</th>
+                                    <% } %>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%
+                                String nombreEmpleado = (u != null && u.getEmpleado() != null) ? u.getEmpleado().trim().toLowerCase() : "";
+                                for (Requerimiento solicitud : solicitudesFiltradas) {
+                                    if ("ocultar".equalsIgnoreCase(solicitud.getCantidad())) {
+                                        continue;
+                                    }
+                                    if (!"administrador".equals(nombreEmpleado) && !"compras".equals(nombreEmpleado)) {
+                                        String servicioRegistro = solicitud.getUsuario().trim().toLowerCase();
+                                        if (!servicioRegistro.equals(nombreEmpleado)) {
+                                            continue;
+                                        }
+                                    }
+                            %>
+                            <tr style="font-size: 12px;">
+                                <td class="text-center"><%= solicitud.getCodigo()%></td>
+                                <td class="text-center"><%= (solicitud.getFecha() != null) ? sdf.format(solicitud.getFecha()) : ""%></td>
+                                <td class="text-center"><%= solicitud.getCentrocosto()%></td>
+                                <td>
+                                    <ol>
+                                        <%
+                                            if (solicitud.getDescripcion() != null) {
+                                                String[] items = solicitud.getDescripcion().split("\\d+\\. ");
+                                                for (String item : items) {
+                                                    if (!item.trim().isEmpty()) {
+                                        %>
+                                        <li><%= item.trim()%></li>
+                                            <%
+                                                        }
+                                                    }
+                                                }
+                                            %>
+                                    </ol>
+                                </td>
+                                <td class="text-center"><%= solicitud.getUsuario()%></td>
+                                <td class="text-center">
+                                    <span class="badge
+                                          <%= "pendiente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-warning text-dark"
+                                                  : "entregado".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-success"
+                                                  : "entrego-parcialmente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-info"
+                                                          : "bg-danger"%>">
+                                        <%= solicitud.getArticulo()%>
+                                    </span>
+                                </td>
+                                <td class="text-center"><%= solicitud.getObservacion()%></td>
+                                <% if (esAdministrador || esCompras) {%>
+                                <td class="text-center">
+                                    <button onclick="abrirEstado(<%= solicitud.getId()%>)" 
+                                            class="btn btn-sm btn-outline-primary">
+                                        <i class="fa fa-edit"></i> Editar
+                                    </button>
+                                    <button onclick="Ocultar(<%= solicitud.getId()%>)" 
+                                            class="btn btn-sm btn-outline-danger">
+                                        <i class="fa fa-edit"></i> Ocultar
+                                    </button>
+                                </td>
+                                <% } %>
+                            </tr>
+                            <% }%>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-        <script>
-            function mostrarCantidad() {
-                const cantidad = parseInt(document.getElementById("cantidadInput").value) || 50;
-                document.querySelectorAll(".solicitudes-tabla tbody").forEach(tbody => {
-                    const filasVisibles = Array.from(tbody.querySelectorAll("tr")).filter(fila => fila.style.display !== "none");
-                    filasVisibles.forEach((fila, i) => {
-                        fila.style.display = i < cantidad ? "" : "none";
-                    });
-                });
+    </div>
+</div>
+<script>
+    function mostrarCantidad() {
+        const cantidad = parseInt(document.getElementById("cantidadInput").value) || 50;
+        document.querySelectorAll(".solicitudes-tabla tbody").forEach(tbody => {
+            const filasVisibles = Array.from(tbody.querySelectorAll("tr")).filter(fila => fila.style.display !== "none");
+            filasVisibles.forEach((fila, i) => {
+                fila.style.display = i < cantidad ? "" : "none";
+            });
+        });
+    }
+
+    window.onload = mostrarCantidad;
+    document.getElementById("cantidadInput").addEventListener("input", mostrarCantidad);
+
+    function filtrarPorEstado(estado) {
+        const secciones = document.querySelectorAll(".estado-section");
+        secciones.forEach(sec => {
+            if (estado === "todos") {
+                sec.style.display = "";
+            } else {
+                sec.style.display = sec.id === "estado-" + estado ? "" : "none";
             }
+        });
+        mostrarCantidad();
+    }
 
-            window.onload = mostrarCantidad;
-            document.getElementById("cantidadInput").addEventListener("input", mostrarCantidad);
+    function searchTable() {
+        const input = document.getElementById("searchInput");
+        const filter = input.value.toUpperCase();
+        let visibleRows = [];
 
-            function filtrarPorEstado(estado) {
-                const secciones = document.querySelectorAll(".estado-section");
-                secciones.forEach(sec => {
-                    if (estado === "todos") {
-                        sec.style.display = "";
-                    } else {
-                        sec.style.display = sec.id === "estado-" + estado ? "" : "none";
-                    }
-                });
-                mostrarCantidad();
-            }
-
-            function searchTable() {
-                const input = document.getElementById("searchInput");
-                const filter = input.value.toUpperCase();
-                let visibleRows = [];
-
-                document.querySelectorAll(".solicitudes-tabla tbody").forEach(tbody => {
-                    const rows = tbody.querySelectorAll("tr");
-                    rows.forEach(row => {
-                        const codigoCell = row.cells[0]; // Columna CÓDIGO
-                        if (codigoCell) {
-                            const txtValue = codigoCell.textContent || codigoCell.innerText;
-                            if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                                row.style.display = "";
-                                visibleRows.push(row);
-                            } else {
-                                row.style.display = "none";
-                            }
-                        }
-                    });
-                });
-
-                const cantidad = parseInt(document.getElementById("cantidadInput").value) || visibleRows.length;
-                let count = 0;
-                visibleRows.forEach(row => {
-                    if (count < cantidad) {
+        document.querySelectorAll(".solicitudes-tabla tbody").forEach(tbody => {
+            const rows = tbody.querySelectorAll("tr");
+            rows.forEach(row => {
+                const codigoCell = row.cells[0]; // Columna CÓDIGO
+                if (codigoCell) {
+                    const txtValue = codigoCell.textContent || codigoCell.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
                         row.style.display = "";
-                        count++;
+                        visibleRows.push(row);
                     } else {
                         row.style.display = "none";
                     }
-                });
+                }
+            });
+        });
+
+        const cantidad = parseInt(document.getElementById("cantidadInput").value) || visibleRows.length;
+        let count = 0;
+        visibleRows.forEach(row => {
+            if (count < cantidad) {
+                row.style.display = "";
+                count++;
+            } else {
+                row.style.display = "none";
             }
-            // Abrir ventana para actualizar
-            function abrirEstado(id) {
-                window.open(
-                        'estado.jsp?id=' + id,
-                        'Formulario de Registro',
-                        'width=400,height=300'
-                        );
-            }
-            function Ocultar(id) {
-                window.open(
-                        'OculRegistro.jsp?id=' + id,
-                        'Formulario de Registro',
-                        'width=400,height=300'
-                        );
-            }
-        </script>
-    </div>
+        });
+    }
+    // Función genérica para abrir ventana centrada
+    function abrirVentana(url, titulo, w, h) {
+        // Calcular posición en el centro
+        var left = (screen.width / 2) - (w / 2);
+        var top = (screen.height / 2) - (h / 2);
+
+        window.open(
+                url,
+                titulo,
+                'width=' + w + ',height=' + h + ',top=' + top + ',left=' + left + ',resizable=no,scrollbars=yes'
+                );
+    }
+
+// Abrir ventana para actualizar estado
+    function abrirEstado(id) {
+        abrirVentana('estado.jsp?id=' + id, 'Actualizar Estado', 400, 300);
+    }
+
+// Abrir ventana para ocultar registro
+    function Ocultar(id) {
+        abrirVentana('OculRegistro.jsp?id=' + id, 'Ocultar Registro', 400, 300);
+    }
+</script>
+</div>
 </div>
 </form>
 </div>

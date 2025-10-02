@@ -34,7 +34,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Consulta de requerimiento</title>
+        <title>Tabla de requerimiento</title>
         <link rel="stylesheet" href="asset/css/normaliz.css">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -139,7 +139,7 @@
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
-            
+
         }
 
         .colorlib-table thead {
@@ -151,7 +151,7 @@
         .colorlib-table thead th {
             background-color: #28539C;
             padding: 12px;
-            font-size: 12px;
+            font-size: 15px;
             min-width: 200px;
             white-space: nowrap;
             z-index: 10;
@@ -173,7 +173,7 @@
         .colorlib-table td {
             padding: 12px;
             text-align: center;
-            font-size: 10px;
+            font-size: 15px;
             color: #333;
         }
 
@@ -231,7 +231,21 @@
                                <i class="bi bi-search"></i> Consulta de Requerimiento
                             </a>
                         </li>
-
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                               <i class="bi bi-search"></i> Tabla de Requerimiento
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                               <i class="bi bi-search"></i> Requerimientos de Servicios
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="cservicios.jsp" 
+                               <i class="bi bi-search"></i> Consulta Requerimientos Servicios
+                            </a>
+                        </li>
                     </ul>
                 </li>
 
@@ -316,7 +330,7 @@
             <div class="container py-5" style="border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); background-color:#e5e7eb;;">
                 <h2>
                     <img src="asset/icons/verifica.gif" alt="GIF sin fondo" width="50px" style="background-color: transparent;">
-                    <strong>Listado De requerimiento de Compras</strong>
+                    <strong>Tabla de datos (requerimiento de Compras)</strong>
                 </h2>
 
                 <div class="form-container">
@@ -325,7 +339,7 @@
                         List<Requerimiento> solicitudes = solicitudController.findRequerimientoEntities();
 
                         // Orden descendente por ID
-                        solicitudes.sort(( o1,   o2) -> (o2.getId() != null && o1.getId() != null)
+                        solicitudes.sort(( o1,         o2) -> (o2.getId() != null && o1.getId() != null)
                                 ? o2.getId().compareTo(o1.getId())
                                 : 0);
 
@@ -412,11 +426,11 @@
                                     <option value="rechazado" <%= "rechazado".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Rechazados</option>
                                     <option value="entrego-parcialmente" <%= "entrego-parcialmente".equalsIgnoreCase(estadoParam) ? "selected" : ""%>>Entregado - Parcialmente</option>
                                 </select>
-                                
+
                             </div>
-                                <div class="col-md-1 ">
-                                    <button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> </button>
-                                </div>
+                            <div class="col-md-1 ">
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> </button>
+                            </div>
                         </form>
 
                         <!-- Tabla de resultados -->
@@ -431,13 +445,13 @@
                                         <th class="text-center">Usuario</th>
                                         <th class="text-center" style="min-width:60px;">Estado</th>
                                         <th class="text-center" style="min-width:500px;">Observación</th>
-                                       
+
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <%
                                         for (Requerimiento solicitud : solicitudesFiltradas) {
-                                        
+                                            if ("ocultar".equalsIgnoreCase(solicitud.getCantidad())) {
                                     %>
                                     <tr style="font-size: 12px;">
                                         <td class="text-center"><%= solicitud.getCodigo()%></td>
@@ -463,16 +477,19 @@
                                         <td class="text-center">
                                             <span class="badge
                                                   <%= "pendiente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-warning text-dark"
-                                    : "entregado".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-success"
-                                    : "entrego-parcialmente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-info"
-                                    : "bg-danger"%>">
+                                                          : "entregado".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-success"
+                                                          : "entrego-parcialmente".equalsIgnoreCase(solicitud.getArticulo()) ? "bg-info"
+                                                          : "bg-danger"%>">
                                                 <%= solicitud.getArticulo()%>
                                             </span>
                                         </td>
                                         <td class="text-center"><%= solicitud.getObservacion()%></td>
-                                        
+
                                     </tr>
-                                    <% }%>
+                                    <%
+                                            } // fin if de ocultar
+                                        } // fin for
+%>
                                 </tbody>
                             </table>
                         </div>

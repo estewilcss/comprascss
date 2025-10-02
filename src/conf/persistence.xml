@@ -8,10 +8,12 @@
     <class>modell.ActivoFijos</class>
     <class>modell.Rol</class>
     <class>modell.Estado</class>
+    <class>controller.Servicios</class>
+    <class>modell.Servicios</class>
     <exclude-unlisted-classes>false</exclude-unlisted-classes>
     <properties>
       <property name="javax.persistence.jdbc.url" value="jdbc:sqlserver://localhost\.\:1433;databaseName=COMPRAS;encrypt=true;trustServerCertificate=true"/>
-      <property name="javax.persistence.jdbc.user" value="ADMIN"/>
+      <property name="javax.persistence.jdbc.user" value="sa"/>
       <property name="javax.persistence.jdbc.driver" value="com.microsoft.sqlserver.jdbc.SQLServerDriver"/>
       <property name="javax.persistence.jdbc.password" value="321"/>
     </properties>

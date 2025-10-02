@@ -108,6 +108,21 @@
                                <i class="bi bi-search"></i> Consulta de Requerimiento
                             </a>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                               <i class="bi bi-search"></i> Tabla de Requerimiento
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                               <i class="bi bi-search"></i> Requerimientos de Servicios
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="cservicios.jsp" 
+                               <i class="bi bi-search"></i> Consulta Requerimientos Servicios
+                            </a>
+                        </li>
 
                     </ul>
                 </li>
@@ -126,198 +141,266 @@
                     <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
                         <i class="fas fa-sign-out-alt"></i> Cerrar sesión
                     </a>
-                    
+
                 </li>
                 <% } else if (u != null && u.getROLcodigo() != null && "COMPRAS".equals(u.getROLcodigo().getNombre())) { %>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="compras.jsp">
-                        <i class="bi bi-clipboard-check"></i> Solicitudes de Compras
-                    </a>
+                    <a class="nav-link dropdown-toggle" href="compras.jsp"> 
+                        <i class="bi bi-clipboard-check"></i> Solicitudes de Compras</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="solicitud.jsp">
                         <i class="bi bi-search"></i> Consulta de Compras
                     </a>
                 </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-gear-fill"></i> Configuracion
-                    </a>
-                    <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
-                        <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
-                        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
-                    </a>
-                    
-                </li>
-                <% } else { %>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="compras.jsp">
-                        <i class="bi bi-clipboard-check"></i> Solicitudes de Compras
-                    </a>
 
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="requerimiento_compras.jsp">
+                        <i class="bi bi-clipboard-check"></i> Requerimiento a Compras
+                    </a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
-                        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                    <a class="nav-link dropdown-toggle" href="Ccompras.jsp" 
+                       <i class="bi bi-search"></i> Consulta de Requerimiento
                     </a>
-                    
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
-                        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                    <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                       <i class="bi bi-search"></i> Tabla de Requerimiento
                     </a>
-                    
                 </li>
-                <% }%>   
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                       <i class="bi bi-search"></i> Requerimientos de Servicios
+                    </a>
+                </li>
+
             </ul>
-        </div>
-        <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
+               data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-gear-fill"></i> Configuracion
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
+                <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
+
+            </ul>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
+                <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </a>
+
+        </li>
+        <% } else if (u != null && u.getROLcodigo() != null && "AUXILIAR".equals(u.getROLcodigo().getNombre())) { %>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="compras.jsp"> 
+                <i class="bi bi-clipboard-check"></i> Solicitudes de Compras</a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="solicitud.jsp">
+                <i class="bi bi-search"></i> Consulta de Compras
+            </a>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="requerimiento_compras.jsp">
+                <i class="bi bi-clipboard-check"></i> Requerimiento a Compras
+            </a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="Ccompras.jsp" 
+               <i class="bi bi-search"></i> Consulta de Requerimiento
+            </a>
+        </li>
+    </ul>
+</li>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="cambiarcontraseña.jsp" id="overviewDropdown" role="button"
+       data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-gear-fill"></i> Configuracion
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="overviewDropdown">
+        <li><a class="dropdown-item" href="cambiarcontraseña.jsp">Cambiar contraseña</a></li>
+
+    </ul>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+    </a>
+
+</li>
+<% } else { %>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="requerimiento_compras.jsp">
+        <i class="bi bi-clipboard-check"></i> Requerimiento a Compras
+    </a>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="Ccompras.jsp" 
+       <i class="bi bi-search"></i> Consulta de Requerimiento
+    </a>
+</li>
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="cerrarsecion.jsp">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+    </a>
+
+</li>
+
+<% }%>   
+</ul>
+</div>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+<!-- Main Content -->
+<div class="main-content p-4">
+    <div class="container-fluid" style="background-color:#e5e7eb;">
+        <div class="row g-3" >
+            <div class="col-md-6 col-lg-3">
+                <div class="card bg-one overview-card border-0" style="background-color: rgba(251, 188, 4);">
+                    <div class="card-body text-center">
+                        <div ><img src="asset/icons/pendiente.png" alt="" width="50px"></div>
+                        <h5>Pendiente</h5>
+                        <h1><%= solicitudesPendientes%></h1>
+                    </div>
+                </div>
             </div>
-        </nav>
-        <!-- Main Content -->
-        <div class="main-content p-4">
-            <div class="container-fluid" style="background-color:#e5e7eb;">
-                <div class="row g-3" >
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card bg-one overview-card border-0" style="background-color: rgba(251, 188, 4);">
-                            <div class="card-body text-center">
-                                <div ><img src="asset/icons/pendiente.png" alt="" width="50px"></div>
-                                <h5>Pendiente</h5>
-                                <h1><%= solicitudesPendientes%></h1>
-                            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card bg-two overview-card border-0" style="background-color: rgb(52, 187, 228);">
+                    <div class="card-body text-center">
+                        <div ><img src="asset/icons/solicitantes.png" alt="" width="50px"></div>
+                        <h5>Solicitado</h5>
+                        <h1><%= solicitudesSolicitado%></h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card bg-three overview-card border-0" style="background-color: rgb(196, 35, 35);">
+                    <div class="card-body text-center">
+                        <div ><img src="asset/icons/rechazar.png" alt="" width="50px"></div>
+                        <h5>Rechazado</h5>
+                        <h1><%= solicitudesRechazado%></h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card bg-four overview-card border-0" style="background-color: rgba(52, 168, 83);">
+                    <div class="card-body text-center">
+                        <div ><img src="asset/icons/entrega.png" alt="" width="50px"></div>
+                        <h5>Entregado</h5>
+                        <h1><%= solicitudesEntregado%></h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4 cd">
+            <div class="col-md-6 col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="cd">
+                            <p style="font-size: 45px">CLINICA SALUD SOCIAL S.A.S</p>
+                            <p><em>Con pasión para servir</em></p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card bg-two overview-card border-0" style="background-color: rgb(52, 187, 228);">
-                            <div class="card-body text-center">
-                                <div ><img src="asset/icons/solicitantes.png" alt="" width="50px"></div>
-                                <h5>Solicitado</h5>
-                                <h1><%= solicitudesSolicitado%></h1>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card bg-three overview-card border-0" style="background-color: rgb(196, 35, 35);">
-                            <div class="card-body text-center">
-                                <div ><img src="asset/icons/rechazar.png" alt="" width="50px"></div>
-                                <h5>Rechazado</h5>
-                                <h1><%= solicitudesRechazado%></h1>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="card bg-four overview-card border-0" style="background-color: rgba(52, 168, 83);">
-                            <div class="card-body text-center">
-                                <div ><img src="asset/icons/entrega.png" alt="" width="50px"></div>
-                                <h5>Entregado</h5>
-                                <h1><%= solicitudesEntregado%></h1>
-                            </div>
+                    <style>
+                        .cd {
+                            margin: 0;
+                            padding: 0;
+                            text-align: center;
+                        }
+                        .cd p {
+                            margin: 0;
+                            padding: 0;
+                        }
+                    </style>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+                <div class="card border-0">
+                    <div class="card-body">
+                        <div style="width: 100%; margin: 50px auto;">
+                            <canvas id="myBarChart"></canvas>
                         </div>
                     </div>
                 </div>
-                <div class="row mt-4 cd">
-                    <div class="col-md-6 col-lg-6">
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="cd">
-                                    <p style="font-size: 45px">CLINICA SALUD SOCIAL S.A.S</p>
-                                    <p><em>Con pasión para servir</em></p>
-                                </div>
-                            </div>
-                            <style>
-                                .cd {
-                                    margin: 0;
-                                    padding: 0;
-                                    text-align: center;
-                                }
-                                .cd p {
-                                    margin: 0;
-                                    padding: 0;
-                                }
-                            </style>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-6">
-                        <div class="card border-0">
-                            <div class="card-body">
-                                <div class="container py-5">
-                                    <h2 style="text-align: center;"><strong>Grafica de estados de solicitudes</strong></h2>
-                                    <canvas id="solicitudesChart" width="5" height="5"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Today's Appointments Table -->
-                <script>
-                    // Crear una funciï¿½n que se ejecute cuando se haya cargado el contenido de la pï¿½gina
-                    window.onload = function () {
-                        // Aquï¿½ se agregan los datos obtenidos del backend para crear el grï¿½fico
-                        var estados = ["Pendiente", "Solicitado", "Rechazado", "Entregado"]; // Estados posibles
-                        var cantidadSolicitudes = [<%= solicitudesPendientes%>, <%= solicitudesSolicitado%>, <%= solicitudesRechazado%>, <%= solicitudesEntregado%>];
-
-                        // Configuraciï¿½n del grï¿½fico
-                        var ctx = document.getElementById('solicitudesChart').getContext('2d');
-                        var chart = new Chart(ctx, {
-                            type: 'pie', // Cambiar tipo a 'pie' para grï¿½fica circular
-                            data: {
-                                labels: estados, // Las etiquetas serï¿½n los estados de las solicitudes
-                                datasets: [{
-                                        label: 'Estados de Solicitudes',
-                                        data: cantidadSolicitudes, // Datos de cantidad de solicitudes
-                                        backgroundColor: [
-                                            'rgba(251, 188, 4, 0.5)', // Color para "Pendiente"
-                                            'rgba(52, 187, 228, 0.5)', // Color para "Solicitado"
-                                            'rgba(196, 37, 34, 0.5)', // Color para "Rechazado"
-                                            'rgba(52, 168, 83, 0.5)'   // Color para "Entregado"
-                                        ],
-                                        borderColor: [
-                                            'rgba(251, 188, 4, 1)', // Color del borde para "Pendiente"
-                                            'rgba(52, 187, 228, 1)', // Color del borde para "Solicitado"
-                                            'rgba(196, 37, 34, 1)', // Color del borde para "Rechazado"
-                                            'rgba(52, 168, 83, 1)'     // Color del borde para "Entregado"
-                                        ],
-                                        borderWidth: 1
-                                    }]
-                            },
-                            options: {
-                                responsive: true,
-                                plugins: {
-                                    legend: {
-                                        position: 'top'
-                                    },
-                                    tooltip: {
-                                        enabled: true
-                                    }
-                                }
-                            }
-                        });
-                    };
-                </script>          
             </div>
         </div>
-
-
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-
+        <!-- Today's Appointments Table -->
         <script>
-                    $(document).ready(function () {
-                        $(".navbar-toggler").click(function () {
-                            $("#sidebar").toggleClass("show");
-                        });
-                    });
+            const ctx = document.getElementById('myBarChart').getContext('2d');
+
+            const data = {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+                datasets: [{
+                        label: 'My First Dataset',
+                        data: [65, 59, 80, 81, 56, 55, 40],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.2)',
+                            'rgba(255, 159, 64, 0.2)',
+                            'rgba(255, 205, 86, 0.2)',
+                            'rgba(75, 192, 192, 0.2)',
+                            'rgba(54, 162, 235, 0.2)',
+                            'rgba(153, 102, 255, 0.2)',
+                            'rgba(201, 203, 207, 0.2)'
+                        ],
+                        borderColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(255, 159, 64)',
+                            'rgb(255, 205, 86)',
+                            'rgb(75, 192, 192)',
+                            'rgb(54, 162, 235)',
+                            'rgb(153, 102, 255)',
+                            'rgb(201, 203, 207)'
+                        ],
+                        borderWidth: 1
+                    }]
+            };
+
+            const config = {
+                type: 'bar',
+                data: data,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                },
+            };
+
+            new Chart(ctx, config);
         </script>
-    </body>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+<script>
+            $(document).ready(function () {
+                $(".navbar-toggler").click(function () {
+                    $("#sidebar").toggleClass("show");
+                });
+            });
+</script>
+</body>
 
 </html>

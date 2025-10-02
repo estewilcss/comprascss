@@ -127,8 +127,8 @@
                 <img src="asset/img/Logo.png" width="150px" alt="Logo" class="img-fluid mb-2">
                 <h4>
                     <% if (u != null) {
-                        out.print(u.getEmpleado());
-                    } %>
+                            out.print(u.getEmpleado());
+                        } %>
                 </h4>
                 <small>Clinica Salud Social S.A.S</small>
             </div>
@@ -162,6 +162,21 @@
                                <i class="bi bi-search"></i> Consulta de Requerimiento
                             </a>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                               <i class="bi bi-search"></i> Tabla de Requerimiento
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                               <i class="bi bi-search"></i> Requerimientos de Servicios
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="cservicios.jsp" 
+                               <i class="bi bi-search"></i> Consulta Requerimientos Servicios
+                            </a>
+                        </li>
 
                     </ul>
                 </li>
@@ -191,6 +206,16 @@
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="solicitud.jsp">
                         <i class="bi bi-search"></i> Consulta de Compras
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="tabladatos.jsp" 
+                       <i class="bi bi-search"></i> Tabla de Requerimiento
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="requerimiento_servicio.jsp" 
+                       <i class="bi bi-search"></i> Requerimientos de Servicios
                     </a>
                 </li>
                 <li class="nav-item dropdown">
@@ -367,15 +392,15 @@
                                                 <div class="obs-container">
                                                     <span class="obs-preview">
                                                         <%= solicitud.getDescripcion().length() > 100
-                                                    ? solicitud.getDescripcion().toUpperCase().substring(0, 100) + "..."
-                                                    : solicitud.getDescripcion().toUpperCase()%>
+                                                                ? solicitud.getDescripcion().toUpperCase().substring(0, 100) + "..."
+                                                                : solicitud.getDescripcion().toUpperCase()%>
                                                     </span>
                                                     <span class="obs-full" style="display:none;">
                                                         <%= solicitud.getDescripcion().toUpperCase()%>
                                                     </span>
                                                     <% if (solicitud.getDescripcion().length() > 100) { %>
                                                     <a href="#" onclick="toggleObs(this);
-                                                return false;" title="Ver más">
+                                                            return false;" title="Ver más">
                                                         <i class="fa-solid fa-eye"></i>
                                                     </a>
                                                     <% }%>
@@ -394,15 +419,15 @@
                                                 <div class="obs-container">
                                                     <span class="obs-preview">
                                                         <%= solicitud.getObservacion().length() > 100
-                                                    ? solicitud.getObservacion().toUpperCase().substring(0, 100) + "..."
-                                                    : solicitud.getObservacion().toUpperCase()%>
+                                                                ? solicitud.getObservacion().toUpperCase().substring(0, 100) + "..."
+                                                                : solicitud.getObservacion().toUpperCase()%>
                                                     </span>
                                                     <span class="obs-full" style="display:none;">
                                                         <%= solicitud.getObservacion().toUpperCase()%>
                                                     </span>
                                                     <% if (solicitud.getObservacion().length() > 100) { %>
                                                     <a href="#" onclick="toggleObs(this);
-                                                return false;" title="Ver más">
+                                                            return false;" title="Ver más">
                                                         <i class="fa-solid fa-eye"></i>
                                                     </a>
                                                     <% }%>
@@ -449,96 +474,96 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 
         <script>
-                                                function mostrarCantidad() {
-                                                    const cantidad = parseInt(document.getElementById("cantidadInput").value) || 2;
-                                                    document.querySelectorAll(".solicitudes-tabla tbody").forEach(tbody => {
-                                                        const filas = tbody.querySelectorAll("tr");
-                                                        filas.forEach((fila, i) => {
-                                                            fila.style.display = i < cantidad ? "" : "none";
+                                                    function mostrarCantidad() {
+                                                        const cantidad = parseInt(document.getElementById("cantidadInput").value) || 2;
+                                                        document.querySelectorAll(".solicitudes-tabla tbody").forEach(tbody => {
+                                                            const filas = tbody.querySelectorAll("tr");
+                                                            filas.forEach((fila, i) => {
+                                                                fila.style.display = i < cantidad ? "" : "none";
+                                                            });
                                                         });
-                                                    });
-                                                }
-                                                window.onload = mostrarCantidad;
+                                                    }
+                                                    window.onload = mostrarCantidad;
 
-                                                document.getElementById("cantidadInput").addEventListener("input", mostrarCantidad);
+                                                    document.getElementById("cantidadInput").addEventListener("input", mostrarCantidad);
 
-                                                function filtrarPorEstado(estado) {
-                                                    const tablas = document.querySelectorAll('.solicitudes-tabla');
-                                                    tablas.forEach(tabla => {
-                                                        if (estado === 'todos') {
-                                                            tabla.style.display = '';
-                                                            tabla.previousElementSibling.style.display = '';
-                                                        } else {
-                                                            if (tabla.id === 'tabla-' + estado) {
+                                                    function filtrarPorEstado(estado) {
+                                                        const tablas = document.querySelectorAll('.solicitudes-tabla');
+                                                        tablas.forEach(tabla => {
+                                                            if (estado === 'todos') {
                                                                 tabla.style.display = '';
                                                                 tabla.previousElementSibling.style.display = '';
                                                             } else {
-                                                                tabla.style.display = 'none';
-                                                                tabla.previousElementSibling.style.display = 'none';
-                                                            }
-                                                        }
-                                                    });
-                                                }
-
-                                                function toggleObs(link) {
-                                                    const container = link.closest('.obs-container');
-                                                    const preview = container.querySelector('.obs-preview');
-                                                    const full = container.querySelector('.obs-full');
-                                                    const icon = link.querySelector('i');
-
-                                                    if (full.style.display === 'none') {
-                                                        preview.style.display = 'none';
-                                                        full.style.display = 'inline';
-                                                        icon.classList.remove('fa-eye');
-                                                        icon.classList.add('fa-eye-slash');
-                                                    } else {
-                                                        full.style.display = 'none';
-                                                        preview.style.display = 'inline';
-                                                        icon.classList.remove('fa-eye-slash');
-                                                        icon.classList.add('fa-eye');
-                                                    }
-                                                }
-
-                                                function abrirActualizar(id) {
-                                                    window.open('./actualizadoCP.jsp?id=' + id, 'Formulario de Registro', 'width=1300,height=700');
-                                                }
-                                                function abrirEditar(id) {
-                                                    window.open('./editarsolicitud.jsp?id=' + id, 'Formulario de Registro', 'width=1300,height=700');
-                                                }
-
-                                                function searchTable() {
-                                                    var input = document.getElementById("searchInput");
-                                                    var filter = input.value.toUpperCase();
-                                                    var tablas = document.querySelectorAll(".solicitudes-tabla");
-                                                    var visibleRows = [];
-                                                    tablas.forEach(function (table) {
-                                                        var tr = table.getElementsByTagName("tr");
-                                                        for (var i = 1; i < tr.length; i++) {
-                                                            var td = tr[i].getElementsByTagName("td");
-                                                            let showRow = false;
-                                                            if (td[1]) {
-                                                                var txtValue = td[1].textContent || td[1].innerText;
-                                                                if (txtValue.toUpperCase().indexOf(filter) > -1) {
-                                                                    showRow = true;
+                                                                if (tabla.id === 'tabla-' + estado) {
+                                                                    tabla.style.display = '';
+                                                                    tabla.previousElementSibling.style.display = '';
+                                                                } else {
+                                                                    tabla.style.display = 'none';
+                                                                    tabla.previousElementSibling.style.display = 'none';
                                                                 }
                                                             }
-                                                            if (showRow) {
-                                                                visibleRows.push(tr[i]);
-                                                                tr[i].style.display = "";
-                                                            } else {
-                                                                tr[i].style.display = "none";
-                                                            }
-                                                        }
-                                                    });
-                                                    var cantidad = parseInt(document.getElementById("cantidadInput").value) || visibleRows.length;
-                                                    mostrarCantidadFiltrada(visibleRows, cantidad);
-                                                }
+                                                        });
+                                                    }
 
-                                                function mostrarCantidadFiltrada(visibleRows, cantidad) {
-                                                    var filasAMostrar = visibleRows.slice(0, cantidad);
-                                                    document.querySelectorAll(".solicitudes-tabla tbody tr").forEach(fila => fila.style.display = "none");
-                                                    filasAMostrar.forEach(fila => fila.style.display = "");
-                                                }
+                                                    function toggleObs(link) {
+                                                        const container = link.closest('.obs-container');
+                                                        const preview = container.querySelector('.obs-preview');
+                                                        const full = container.querySelector('.obs-full');
+                                                        const icon = link.querySelector('i');
+
+                                                        if (full.style.display === 'none') {
+                                                            preview.style.display = 'none';
+                                                            full.style.display = 'inline';
+                                                            icon.classList.remove('fa-eye');
+                                                            icon.classList.add('fa-eye-slash');
+                                                        } else {
+                                                            full.style.display = 'none';
+                                                            preview.style.display = 'inline';
+                                                            icon.classList.remove('fa-eye-slash');
+                                                            icon.classList.add('fa-eye');
+                                                        }
+                                                    }
+
+                                                    function abrirActualizar(id) {
+                                                        window.open('./actualizadoCP.jsp?id=' + id, 'Formulario de Registro', 'width=1300,height=700');
+                                                    }
+                                                    function abrirEditar(id) {
+                                                        window.open('./editarsolicitud.jsp?id=' + id, 'Formulario de Registro', 'width=1300,height=700');
+                                                    }
+
+                                                    function searchTable() {
+                                                        var input = document.getElementById("searchInput");
+                                                        var filter = input.value.toUpperCase();
+                                                        var tablas = document.querySelectorAll(".solicitudes-tabla");
+                                                        var visibleRows = [];
+                                                        tablas.forEach(function (table) {
+                                                            var tr = table.getElementsByTagName("tr");
+                                                            for (var i = 1; i < tr.length; i++) {
+                                                                var td = tr[i].getElementsByTagName("td");
+                                                                let showRow = false;
+                                                                if (td[1]) {
+                                                                    var txtValue = td[1].textContent || td[1].innerText;
+                                                                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                                                                        showRow = true;
+                                                                    }
+                                                                }
+                                                                if (showRow) {
+                                                                    visibleRows.push(tr[i]);
+                                                                    tr[i].style.display = "";
+                                                                } else {
+                                                                    tr[i].style.display = "none";
+                                                                }
+                                                            }
+                                                        });
+                                                        var cantidad = parseInt(document.getElementById("cantidadInput").value) || visibleRows.length;
+                                                        mostrarCantidadFiltrada(visibleRows, cantidad);
+                                                    }
+
+                                                    function mostrarCantidadFiltrada(visibleRows, cantidad) {
+                                                        var filasAMostrar = visibleRows.slice(0, cantidad);
+                                                        document.querySelectorAll(".solicitudes-tabla tbody tr").forEach(fila => fila.style.display = "none");
+                                                        filasAMostrar.forEach(fila => fila.style.display = "");
+                                                    }
         </script>
 
     </body>

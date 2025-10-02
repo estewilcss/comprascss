@@ -50,7 +50,7 @@ body{
 }
 </style>
 <body>
-        <div class="container py-5" style=" border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); background-color:  #ffffff;">
+        <div class="container " style=" border-radius: 7px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); background-color:  #ffffff;">
         <h2><strong></strong></h2>
         <div class="form-container ">
             <form action="estado.jsp" method="POST" >
